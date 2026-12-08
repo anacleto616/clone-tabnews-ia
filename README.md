@@ -10,3 +10,6 @@ npm run dev
 ```
 
 Abra http://localhost:3000. Para produção, execute `npm run build` e depois `npm start`.
+
+Execute `npm test` para gerar o build de produção e testar as rotas via HTTP.
+O Vitest inicia um servidor local em uma porta livre e o encerra ao final.
