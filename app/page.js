@@ -35,7 +35,7 @@ export default function Home() {
     <main>
       <LaunchConfetti />
       <span className="eyebrow">TabNews · curso.dev</span>
-      <h1>Em Construção</h1>
+      <h1>Página indisponível</h1>
       <p className="description">
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa conteúdos com valor
