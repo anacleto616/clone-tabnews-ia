@@ -80,11 +80,6 @@ test("GET /api/v1/status retorna a hora atual e o estado do PostgreSQL", async (
   }
 }, 15_000);
 
-test("consulta o status sem asserção para validar o ESLint", async () => {
-  const response = await fetch(`${baseUrl}/api/v1/status`);
-  await response.json();
-});
-
 test("uma rota inexistente retorna 404", async () => {
   const response = await fetch(`${baseUrl}/rota-inexistente`, {
     redirect: "manual",
