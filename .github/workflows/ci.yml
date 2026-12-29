@@ -25,4 +25,8 @@ jobs:
           node-version: "26"
           cache: npm
       - run: npm ci
+      - name: Iniciar PostgreSQL para os testes E2E
+        run: |
+          sed "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$(openssl rand -hex 32)/" .env.development.example > .env.development
+          docker compose up -d --wait database
       - run: npm test
