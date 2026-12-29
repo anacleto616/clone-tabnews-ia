@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import next from "next";
 import { Client } from "pg";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { getDatabaseConfig } from "../infra/database-config.mjs";
 
 const hostname = "127.0.0.1";
 const server = createServer();
@@ -41,13 +42,7 @@ test("a home retorna 200 e mostra Em Construção", async () => {
 }, 20_000);
 
 test("GET /api/v1/status retorna a hora atual e o estado do PostgreSQL", async () => {
-  const client = new Client({
-    host: process.env.POSTGRES_HOST,
-    port: Number(process.env.POSTGRES_PORT),
-    user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD,
-    database: process.env.POSTGRES_DB,
-  });
+  const client = new Client(getDatabaseConfig());
   await client.connect();
   try {
     const start = Date.now();
